@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>PAINEL</title>
+
+    <!--
+        Aqui eu deixo todo o CSS da página.
+        É onde eu defino cores, fontes e o layout do login e do painel.
+    -->
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        margin: 0;
+        background: #ffffff; /* Fundo branco */
+        color: #000000; /* Texto preto */
+    }
+
+    a {
+        color: #0066cc;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    /* Tela centralizada */
+    .center-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+    }
+
+    /* Card */
+    .card {
+        background: #ffffff;
+        padding: 24px;
+        border: 1px solid #ccc; /* borda */
+        border-radius: 4px;
+        width: 100%;
+        max-width: 380px;
+    }
+
+    .card h1 {
+        margin-top: 0;
+        margin-bottom: 16px;
+        font-size: 20px;
+        text-align: center;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 12px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        background: #fff;
+        color: #000;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 60px;
+    }
+
+    button {
+        cursor: pointer;
+        border: none;
+        border-radius: 4px;
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    /* Botão principal */
+    .btn-primary {
+        background: #007bff;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #0a84ff;
+    }
+
+    /* Botão secundário */
+    .btn-secondary {
+        background: #777;
+        color: #fff;
+    }
+
+    .btn-secondary:hover {
+        background: #888;
+    }
+
+    /* Botão de perigo */
+    .btn-danger {
+        background: #d62828;
+        color: #fff;
+    }
+
+    .btn-danger:hover {
+        background: #e63939;
+    }
+
+    .error {
+        color: #d62828;
+        margin-bottom: 10px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .hint {
+        font-size: 12px;
+        color: #555;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    header {
+        background: #ffffff;
+        border-bottom: 1px solid #ccc;
+        padding: 10px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header h2 {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    header .user-info {
+        font-size: 14px;
+    }
+
+    main {
+        padding: 18px;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .top-bar h3 {
+        margin: 0;
+    }
+
+    .form-inline {
+        background: #ffffff;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin-bottom: 18px;
+    }
+
+    .form-inline h4 {
+        margin: 0 0 10px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 8px;
+        border-bottom: 1px solid #ccc;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    th {
+        background: #f0f0f0;
+    }
+
+    tr:hover td {
+        background: #f8f8f8;
+    }
+
+    .actions button {
+        margin-right: 4px;
+        margin-bottom: 4px;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: #e0e0e0;
+        font-size: 11px;
+        color: #000;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+
+</head>
+<body>
+
+<!--
+    Aqui é a tela de login.
+    Eu deixo ela visível por padrão e escondo o painel.
+-->
+<div id="login-screen" class="center-wrapper">
+    <div class="card">
+        <h1>Login do Sistema</h1>
+
+        <!-- Mensagem de erro do login, que eu preencho via JS -->
+        <div id="login-error" class="error hidden"></div>
+
+        <!-- Campo de usuário -->
+        <label for="login-username">Usuário</label>
+        <input type="text" id="login-username" placeholder="Digite o usuário">
+
+        <!-- Campo de senha -->
+        <label for="login-password">Senha</label>
+        <input type="password" id="login-password" placeholder="Digite a senha">
+
+        <!-- Botão que dispara a validação do login -->
+        <button class="btn-primary" id="btn-login">Entrar</button>
+
+        <!-- Dica com login padrão pra facilitar o teste -->
+        <p class="hint">
+            Usuário padrão: <strong>admin</strong><br>
+            Senha padrão: <strong>admin123</strong>
+        </p>
+    </div>
+</div>
+
+<!--
+    Aqui é o painel principal.
+    Eu deixo ele escondido no início e só mostro depois do login.
+-->
+<div id="panel-screen" class="hidden">
+    <!-- Cabeçalho do painel com nome do sistema e usuário logado -->
+    <header>
+        <h2>Painel</h2>
+        <div class="user-info">
+            Logado como: <span id="user-name"></span> |
+            <button class="btn-secondary" id="btn-logout">Sair</button>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal do painel -->
+    <main>
+        <!-- Barra superior com título e contador de itens -->
+        <div class="top-bar">
+            <h3>Gerenciamento de Registros</h3>
+            <span class="badge" id="badge-total">0 itens</span>
+        </div>
+
+        <!--
+            Formulário que eu uso tanto pra criar quanto pra editar registros.
+            Se o campo hidden "item-id" estiver vazio, eu crio.
+            Se tiver valor, eu edito.
+        -->
+        <div class="form-inline">
+            <h4 id="form-title">Novo registro</h4>
+
+            <!-- Campo oculto pra guardar o ID quando estiver editando -->
+            <input type="hidden" id="item-id">
+
+            <label for="item-title">Título</label>
+            <input type="text" id="item-title" placeholder="Ex.: Cliente X, Produto Y, etc.">
+
+            <label for="item-description">Descrição</label>
+            <textarea id="item-description" placeholder="Digite uma descrição opcional"></textarea>
+
+            <!-- Botões do formulário -->
+            <button class="btn-primary" id="btn-save">Salvar</button>
+            <button class="btn-secondary" id="btn-clear" type="button">Limpar</button>
+        </div>
+
+        <!--
+            Tabela onde eu listo todos os registros do CRUD.
+            O corpo da tabela (tbody) eu preencho via JavaScript.
+        -->
+        <table>
+            <thead>
+            <tr>
+                <th style="width: 15%;">ID</th>
+                <th style="width: 25%;">Título</th>
+                <th>Descrição</th>
+                <th style="width: 20%;">Criado em</th>
+                <th style="width: 20%;">Ações</th>
+            </tr>
+            </thead>
+            <tbody id="items-table-body"></tbody>
+        </table>
+    </main>
+</div>
+
+<script>
+   
+    // LOGIN BÁSICO
+    // Aqui eu controlo usuário/senha fixos e alterno
+    // entre a tela de login e o painel.
+    
+
+    // Usuário e senha que eu defini pro sistema (bem básico mesmo)
+    const VALID_USER = "admin";
+    const VALID_PASS = "admin123";
+
+    // Pego as referências dos elementos de login e painel
+    const loginScreen  = document.getElementById("login-screen");
+    const panelScreen  = document.getElementById("panel-screen");
+    const loginError   = document.getElementById("login-error");
+    const loginUserInp = document.getElementById("login-username");
+    const loginPassInp = document.getElementById("login-password");
+    const btnLogin     = document.getElementById("btn-login");
+    const btnLogout    = document.getElementById("btn-logout");
+    const userNameSpan = document.getElementById("user-name");
+
+    // Função que volta pra tela de login (logout)
+    function showLogin() {
+        loginScreen.classList.remove("hidden");
+        panelScreen.classList.add("hidden");
+        loginError.classList.add("hidden");
+        loginUserInp.value = "";
+        loginPassInp.value = "";
+        loginUserInp.focus();
+        // Aqui eu apago o usuário logado da sessão
+        sessionStorage.removeItem("loggedUser");
+    }
+
+    // Função que mostra o painel depois do login
+    function showPanel(username) {
+        loginScreen.classList.add("hidden");
+        panelScreen.classList.remove("hidden");
+        userNameSpan.textContent = username;
+    }
+
+    // Quando clico em "Entrar", eu valido o login
+    btnLogin.addEventListener("click", () => {
+        const user = loginUserInp.value.trim();
+        const pass = loginPassInp.value;
+
+        // Se não preencher usuário ou senha, mostro erro
+        if (!user || !pass) {
+            loginError.textContent = "Informe usuário e senha.";
+            loginError.classList.remove("hidden");
+            return;
+        }
+
+        // Aqui eu comparo com o usuário/senha fixos definidos lá em cima
+        if (user === VALID_USER && pass === VALID_PASS) {
+            // Se der certo, eu salvo o usuário na sessionStorage
+            sessionStorage.setItem("loggedUser", user);
+
+            // E já mostro o painel e carrego os itens do CRUD
+            showPanel(user);
+            carregarItens();
+        } else {
+            // Se der errado, eu mostro essa mensagem
+            loginError.textContent = "Usuário ou senha inválidos.";
+            loginError.classList.remove("hidden");
+        }
+    });
+
+    // Botão "Sair" volta pra tela de login
+    btnLogout.addEventListener("click", () => {
+        showLogin();
+    });
+
+    // Aqui eu deixo o Enter no campo de senha fazer o login também
+    loginPassInp.addEventListener("keyup", (e) => {
+        if (e.key === "Enter") btnLogin.click();
+    });
+
+    // Se o usuário já estiver salvo na sessão, eu pulo o login
+    const storedUser = sessionStorage.getItem("loggedUser");
+    if (storedUser) {
+        showPanel(storedUser);
+    }
+
+
+    // LOCALSTORAGE
+    // Aqui eu faço o CRUD completo:
+    // - Create, Read, Update, Delete
+    // - Tudo salvo no localStorage do navegador.
+
+
+    // Nome da chave que eu vou usar no localStorage
+    const STORAGE_KEY = "crud_items_example";
+
+    // Campos e elementos que eu vou usar no formulário/tabela
+    const inputId   = document.getElementById("item-id");
+    const inputTit  = document.getElementById("item-title");
+    const inputDesc = document.getElementById("item-description");
+    const btnSave   = document.getElementById("btn-save");
+    const btnClear  = document.getElementById("btn-clear");
+    const tbody     = document.getElementById("items-table-body");
+    const badgeTot  = document.getElementById("badge-total");
+    const formTitle = document.getElementById("form-title");
+
+    // Aqui eu leio a lista de itens do localStorage
+    function getItems() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        try {
+            return JSON.parse(raw);
+        } catch (e) {
+            console.error("Erro ao ler localStorage:", e);
+            return [];
+        }
+    }
+
+    // Aqui eu salvo a lista de itens no localStorage
+    function saveItems(items) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    // Função pra gerar o próximo ID (bem simples, incrementando o maior)
+    function nextId(items) {
+        if (items.length === 0) return 1;
+        const ids = items.map(i => i.id);
+        return Math.max(...ids) + 1;
+    }
+
+    // Função que limpa o formulário e volta pro modo "Novo registro"
+    function limparFormulario() {
+        inputId.value = "";
+        inputTit.value = "";
+        inputDesc.value = "";
+        formTitle.textContent = "Novo registro";
+    }
+
+    // Aqui eu monto a tabela na tela lendo os itens do localStorage
+    function carregarItens() {
+        const items = getItems();
+        tbody.innerHTML = "";
+
+        // Se não tiver nada cadastrado, mostro uma mensagem
+        if (items.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 5;
+            td.textContent = "Nenhum registro cadastrado.";
+            td.style.textAlign = "center";
+            td.style.color = "#b0bec5";
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+        } else {
+            // Senão, eu crio uma linha pra cada item
+            items.forEach(item => {
+                const tr = document.createElement("tr");
+
+                const tdId = document.createElement("td");
+                tdId.textContent = item.id;
+
+                const tdTit = document.createElement("td");
+                tdTit.textContent = item.title;
+
+                const tdDesc = document.createElement("td");
+                tdDesc.textContent = item.description || "-";
+
+                const tdDate = document.createElement("td");
+                tdDate.textContent = item.createdAt;
+
+                const tdAct = document.createElement("td");
+                tdAct.classList.add("actions");
+
+                // Botão de editar que carrega o registro no formulário
+                const btnEdit = document.createElement("button");
+                btnEdit.textContent = "Editar";
+                btnEdit.className = "btn-secondary";
+                btnEdit.onclick = () => editarItem(item.id);
+
+                // Botão de excluir que remove o registro
+                const btnDel = document.createElement("button");
+                btnDel.textContent = "Excluir";
+                btnDel.className = "btn-danger";
+                btnDel.onclick = () => excluirItem(item.id);
+
+                tdAct.appendChild(btnEdit);
+                tdAct.appendChild(btnDel);
+
+                tr.appendChild(tdId);
+                tr.appendChild(tdTit);
+                tr.appendChild(tdDesc);
+                tr.appendChild(tdDate);
+                tr.appendChild(tdAct);
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Atualizo a badge com o total de itens
+        badgeTot.textContent = items.length + (items.length === 1 ? " item" : " itens");
+    }
+
+    // Clique em "Salvar" tanto cria quanto atualiza um registro
+    btnSave.addEventListener("click", () => {
+        const title = inputTit.value.trim();
+        const description = inputDesc.value.trim();
+        const idEditando = inputId.value;
+
+        // Eu obrigo pelo menos o título ser preenchido
+        if (!title) {
+            alert("O título é obrigatório.");
+            inputTit.focus();
+            return;
+        }
+
+        let items = getItems();
+
+        if (idEditando) {
+            // Se tem ID, eu estou no modo edição: atualizo o item
+            const idNum = parseInt(idEditando, 10);
+            items = items.map(item => {
+                if (item.id === idNum) {
+                    return {
+                        ...item,
+                        title,
+                        description
+                    };
+                }
+                return item;
+            });
+        } else {
+            // Se não tem ID, eu crio um novo item
+            const novo = {
+                id: nextId(items),
+                title,
+                description,
+                createdAt: new Date().toLocaleString()
+            };
+            items.push(novo);
+        }
+
+        // Salvo, limpo o form e recarrego a tabela
+        saveItems(items);
+        limparFormulario();
+        carregarItens();
+    });
+
+    // Botão "Limpar" só reseta o formulário
+    btnClear.addEventListener("click", () => {
+        limparFormulario();
+    });
+
+    // Quando clico em "Editar", eu carrego o item no formulário
+    function editarItem(id) {
+        const items = getItems();
+        const item = items.find(i => i.id === id);
+        if (!item) return;
+
+        inputId.value = item.id;
+        inputTit.value = item.title;
+        inputDesc.value = item.description;
+        formTitle.textContent = "Editar registro #" + item.id;
+        inputTit.focus();
+    }
+
+    // Quando clico em "Excluir", eu removo o item depois de confirmar
+    function excluirItem(id) {
+        if (!confirm("Tem certeza que deseja excluir o registro #" + id + "?")) {
+            return;
+        }
+        let items = getItems();
+        items = items.filter(i => i.id !== id);
+        saveItems(items);
+        carregarItens();
+        limparFormulario();
+    }
+
+    // Se eu já estiver logado e recarregar a página, eu carrego a tabela direto
+    if (storedUser) {
+        carregarItens();
+    }
+</script>
+</body>
+</html>
+
