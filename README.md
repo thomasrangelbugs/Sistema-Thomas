@@ -1,41 +1,62 @@
-﻿# Local Records Admin Panel
+# Sistema Thomas — painel CRUD local
 
-> Painel web de login e CRUD com persistencia local no navegador.
+Demonstração em página única de login local e gerenciamento de registros com criação, listagem, edição e exclusão.
 
-## Sobre o projeto
+## Estado do projeto
 
-Painel administrativo em pagina unica com sistema de login, CRUD completo de registros (titulo, descricao, data) e persistencia via localStorage. Sessao gerenciada com sessionStorage. Projeto focado em demonstrar autenticacao basica, manipulacao de dados no front-end e interface administrativa simples.
+Aplicação web estática executada no navegador. O repositório não define etapa de instalação nem de compilação, salvo quando indicado abaixo.
 
-## Funcionalidades principais
+## Funcionalidades
 
-- Tela de login com controle de sessao
-- CRUD de registros (criar, listar, editar, excluir)
-- Persistencia local com localStorage
-- Sessao com sessionStorage
-- Interface administrativa em pagina unica
+- Login demonstrativo
+- CRUD de título e descrição
+- Data de criação
+- Contador de registros
+- Sessão local
+- Persistência no navegador
 
-## Tecnologias utilizadas
+## Tecnologias
 
 - HTML
-- CSS
-- JavaScript
+- CSS e JavaScript incorporados
 - localStorage
 - sessionStorage
 
-## Como executar
+## Estrutura principal
 
-Abra index.html no navegador.
+- `Index.html — interface, estilos, autenticação e CRUD`
 
-## Deploy / Demonstracao
+## Executar localmente
 
-Publique a pasta raiz no Netlify.
+Não há dependências de pacote nem comando de build registrado para este projeto. Abra `Index.html` em um navegador moderno.
 
-## Repositorio
+## Como usar
 
-[github.com/thomasrangelbugs/local-records-admin-panel](https://github.com/thomasrangelbugs/local-records-admin-panel)
+- Abra `Index.html` respeitando a letra maiúscula.
+- Entre com `admin` / `admin123`.
+- Cadastre, edite ou exclua registros.
+- Use Sair para encerrar a sessão local.
 
-## Autor
+## Dados e persistência
 
-**Thomas Rangel Bugs**
+- Registros usam a chave `crud_items_example` no `localStorage`.
+- A sessão usa `loggedUser` no `sessionStorage`.
+- Limpar dados do navegador remove os registros.
 
-Desenvolvido para portfolio, estudo e pratica de desenvolvimento web/mobile.
+## Testes
+
+Não foi identificado script de teste automatizado. Valide manualmente os fluxos descritos em **Como usar**, em desktop e em viewport móvel.
+
+## Publicação
+
+O projeto não contém configuração de deploy. Sirva os arquivos estáticos preservando a estrutura de pastas e usando o arquivo de entrada indicado acima.
+
+## Limitações e segurança
+
+- O login é apenas visual: usuário e senha estão no código cliente.
+- Não use para dados sensíveis ou produção.
+- Não há backend, autorização real ou sincronização.
+
+## Repositório
+
+[redobrai-del/thomas-projetos](https://github.com/redobrai-del/thomas-projetos)
