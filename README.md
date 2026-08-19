@@ -1,4 +1,4 @@
-# Sistema Thomas — painel CRUD local
+﻿# Sistema Thomas — painel CRUD local
 
 Demonstração em página única de login local e gerenciamento de registros com criação, listagem, edição e exclusão.
 
@@ -57,6 +57,15 @@ O projeto não contém configuração de deploy. Sirva os arquivos estáticos pr
 - Não use para dados sensíveis ou produção.
 - Não há backend, autorização real ou sincronização.
 
+
+## Requisitos
+
+- Navegador moderno (Chrome, Edge, Firefox ou Safari atualizado)
+- Conexão com a internet apenas para recursos externos integrados, quando aplicável
 ## Repositório
 
-[redobrai-del/thomas-projetos](https://github.com/redobrai-del/thomas-projetos)
+[thomasrangelbugs/local-records-admin-panel](https://github.com/thomasrangelbugs/local-records-admin-panel)
+
+## Autor
+
+**Thomas Rangel Bugs** — [github.com/thomasrangelbugs](https://github.com/thomasrangelbugs)
